@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们｜斯嘉丽 · 红土地上的重生</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 页头 -->
+<header class="header">
+    <div class="container">
+        <h1>斯嘉丽 · 红土地上的重生</h1>
+        <p class="subtitle">Gone with the Wind ——《飘》主题学习网站</p>
+    </div>
+</header>
+
+<!-- 顶部导航 -->
+<nav class="topnav">
+    <div class="container clearfix">
+        <ul class="nav-list">
+            <li><a href="index.html">首页</a></li>
+            <li>
+                <a href="characters.html">人物群像 ▾</a>
+                <ul class="subnav">
+                    <li><a href="scarlett.html">斯嘉丽</a></li>
+                    <li><a href="melanie.html">梅兰妮</a></li>
+                    <li><a href="ashley.html">艾希礼</a></li>
+                    <li><a href="rhett.html">白瑞德</a></li>
+                </ul>
+            </li>
+            <li><a href="story.html">原著与电影</a></li>
+            <li><a href="scenes.html">经典片段</a></li>
+            <li><a href="survey.html">粉丝调查</a></li>
+            <li><a href="contact.html" class="current">联系我们</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container clearfix">
+
+    <aside class="sidebar">
+        <h2 class="side-title">栏目导航</h2>
+        <ul class="side-nav">
+            <li><a href="index.html">首页 · 主题导言</a></li>
+            <li>
+                <a href="characters.html">人物群像</a>
+                <ul>
+                    <li><a href="scarlett.html">斯嘉丽</a></li>
+                    <li><a href="melanie.html">梅兰妮</a></li>
+                    <li><a href="ashley.html">艾希礼</a></li>
+                    <li><a href="rhett.html">白瑞德</a></li>
+                </ul>
+            </li>
+            <li><a href="story.html">原著与电影</a></li>
+            <li><a href="scenes.html">经典片段</a></li>
+            <li><a href="survey.html">粉丝调查</a></li>
+            <li><a href="contact.html" class="current">联系我们</a></li>
+        </ul>
+        <div class="side-note">
+            <h3>留言须知</h3>
+            <p>指出具体问题比笼统的称赞更有价值，收到反馈后会据此修改。</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <nav class="crumb" aria-label="面包屑">
+            <ol>
+                <li><a href="index.html">首页</a></li>
+                <li aria-current="page">联系我们</li>
+            </ol>
+        </nav>
+
+        <div class="ct-columns">
+
+            <section class="ct-col ct-col-info">
+                <h2 class="ct-col-title">联系信息</h2>
+
+                <div class="ct-info-card">
+                    <h3>邮箱</h3>
+                    <p>contact@scarlett-fan.com</p>
+                </div>
+
+                <div class="ct-info-card">
+                    <h3>官方 QQ 群</h3>
+                    <p>斯嘉丽书友交流群：123456789</p>
+                </div>
+
+                <div class="ct-info-card">
+                    <h3>微博</h3>
+                    <p>@斯嘉丽的红土地</p>
+                </div>
+
+                <div class="ct-info-card">
+                    <h3>B 站</h3>
+                    <p>斯嘉丽主页 · 乱世佳人片段合集</p>
+                </div>
+            </section>
+
+            <section class="ct-col ct-col-form">
+                <h2 class="ct-col-title">留言板</h2>
+
+                <form class="ct-form" action="contact.html" method="get">
+
+                    <div class="ct-field">
+                        <label for="ct-name">姓名 <em class="req">*</em></label>
+                        <input type="text" id="ct-name" name="name" placeholder="请输入你的姓名"
+                               minlength="2" maxlength="10" required>
+                    </div>
+
+                    <div class="ct-field">
+                        <label for="ct-mail">邮箱 <em class="req">*</em></label>
+                        <input type="email" id="ct-mail" name="mail" placeholder="请输入你的邮箱" required>
+                    </div>
+
+                    <div class="ct-field">
+                        <label for="ct-topic">主题 <em class="req">*</em></label>
+                        <select id="ct-topic" name="topic" required>
+                            <option value="">请选择主题</option>
+                            <option value="content">内容建议</option>
+                            <option value="scene">想推荐一个片段</option>
+                            <option value="bug">页面打不开 / 排版有问题</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="ct-field">
+                        <label for="ct-text">留言内容 <em class="req">*</em></label>
+                        <textarea id="ct-text" name="text"
+                                  placeholder="请分享您对本站的喜爱或建议……" required></textarea>
+                    </div>
+
+                    <button type="submit" class="ct-submit">发送留言</button>
+                </form>
+            </section>
+
+        </div>
+
+        <!-- 跳到粉丝调查 -->
+        <section class="ct-cta">
+            <p>还没去粉丝调查页面投过票？三十秒就能填完，也可以给喜欢的角色点个名。</p>
+            <a href="survey.html" class="ct-cta-btn">去粉丝调查</a>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <p class="foot-nav">
+            <a href="index.html">首页</a><span>|</span>
+            <a href="characters.html">人物群像</a><span>|</span>
+            <a href="story.html">原著与电影</a><span>|</span>
+            <a href="scenes.html">经典片段</a><span>|</span>
+            <a href="survey.html">粉丝调查</a><span>|</span>
+            <a href="contact.html">联系我们</a>
+        </p>
+        <p>© 2026 斯嘉丽 · 红土地上的重生</p>
+    </div>
+</footer>
+
+</body>
+</html>
