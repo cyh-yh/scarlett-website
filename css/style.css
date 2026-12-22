@@ -1,0 +1,1254 @@
+
+
+
+/* ===================== 一、清零与全局 ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    background: #FFF6F2;
+}
+
+/* 开场期间禁止主页滚动 */
+body.intro-open {
+    overflow: hidden;
+}
+
+/* 开场视频遮罩 */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #1A0808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.intro-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 1s cubic-bezier(.4, 0, .2, 1), opacity .9s ease, border-radius 1s ease;
+}
+
+.intro-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 播完或跳过后：画面缩小、淡出，露出主页 */
+.intro.is-ending .intro-frame {
+    transform: scale(.12);
+    opacity: 0;
+    border-radius: 24px;
+}
+
+.intro.is-hidden {
+    display: none;
+}
+
+.intro-skip,
+.intro-sound {
+    position: absolute;
+    top: 24px;
+    z-index: 2;
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 24px;
+    background: rgba(59, 26, 26, .55);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.intro-skip {
+    right: 28px;
+}
+
+.intro-sound {
+    right: 152px;
+}
+
+.intro-skip:hover,
+.intro-sound:hover {
+    background: rgba(192, 138, 46, .85);
+    border-color: #C08A2E;
+}
+
+img {
+    border: 0;
+    display: block;
+}
+
+a {
+    color: #7B2C2C;
+    text-decoration: none;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* 清浮动 */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+    height: 0;
+    visibility: hidden;
+}
+
+
+/* ===================== 二、版心与五区骨架 ===================== */
+.container {
+    width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* ===================== 三、页头 header ===================== */
+.header {
+    background: #7B2C2C;
+    color: #fff;
+    padding: 26px 0 22px;
+}
+
+.header h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.header .subtitle {
+    font-size: 14px;
+    color: #F3D9D9;
+    margin-bottom: 0;
+}
+
+
+/* ===================== 四、顶部横向导航（含二级） ===================== */
+.topnav {
+    background: #5E1F1F;
+    border-bottom: 3px solid #C08A2E;
+}
+
+.nav-list,
+.subnav {
+    list-style: none;
+}
+
+.nav-list li {
+    float: left;
+    position: relative;
+}
+
+.nav-list a {
+    display: block;
+    height: 46px;
+    line-height: 46px;
+    padding: 0 24px;
+    color: #fff;
+    font-size: 15px;
+}
+
+.nav-list a:hover {
+    background: #7B2C2C;
+    text-decoration: none;
+}
+
+.nav-list a.current {             /* 当前页高亮 */
+    background: #C08A2E;
+    font-weight: bold;
+}
+
+/* 二级导航：默认隐藏，鼠标移上去展开 */
+.subnav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .18);
+    z-index: 10;
+}
+
+.nav-list li:hover > .subnav {
+    display: block;
+}
+
+.subnav li {
+    float: none;
+}
+
+.subnav a {
+    height: 40px;
+    line-height: 40px;
+    padding: 0 16px;
+    color: #7B2C2C;
+    background: #fff;
+    font-size: 14px;
+}
+
+.subnav a:hover {
+    background: #FFF6F2;
+    color: #C08A2E;
+}
+
+
+/* ===================== 五、侧栏纵向导航 ===================== */
+.sidebar {
+    float: left;
+    width: 240px;
+    margin: 24px 0;
+}
+
+.side-title {
+    font-size: 18px;
+    color: #fff;
+    background: #7B2C2C;
+    padding: 12px 16px;
+    border-bottom: 3px solid #C08A2E;
+}
+
+.side-nav,
+.side-nav ul {
+    list-style: none;
+}
+
+.side-nav {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.side-nav li {
+    border-bottom: 1px solid #F2E2DE;
+}
+
+.side-nav a {
+    display: block;
+    padding: 11px 16px;
+    color: #555;
+    font-size: 15px;
+}
+
+.side-nav a:hover {
+    background: #FFF6F2;
+    color: #7B2C2C;
+    text-decoration: none;
+}
+
+.side-nav a.current {
+    background: #7B2C2C;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 侧栏里的二级条目：缩进一级 */
+.side-nav li li a {
+    padding-left: 34px;
+    font-size: 14px;
+    background: #FDF3F0;
+}
+
+.side-note {
+    background: #fff;
+    border-top: 3px solid #C08A2E;
+    padding: 16px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #6b5555;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.side-note h3 {
+    font-size: 15px;
+    color: #7B2C2C;
+    margin-bottom: 8px;
+}
+
+.side-note p {
+    text-indent: 0;
+    margin-bottom: 0;
+}
+
+
+/* ===================== 六、主内容区与卡片 ===================== */
+.main {
+    float: right;
+    width: 720px;
+    margin: 24px 0;
+}
+
+.card {
+    background: #fff;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    border-left: 5px solid #C08A2E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.card h2 {
+    font-size: 22px;
+    color: #7B2C2C;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #E3C9C4;
+}
+
+.card h3 {
+    font-size: 17px;
+    color: #7B2C2C;
+    margin: 16px 0 8px;
+}
+
+.card p {
+    text-indent: 2em;
+}
+
+.card ul,
+.card ol {
+    padding-left: 26px;
+    margin-bottom: 12px;
+}
+
+.card ul { list-style: disc; }
+.card ol { list-style: decimal; }
+
+.card li {
+    margin-bottom: 6px;
+}
+
+/* ===================== 字段-值清单（书名/作者/导演等） ===================== */
+.info-list {
+    margin: 0 0 12px;
+    padding-left: 0;
+}
+
+.info-list dt {
+    font-weight: bold;
+    color: #7B2C2C;
+    margin-top: 10px;
+}
+
+.info-list dt::after {
+    content: "：";
+}
+
+.info-list dd {
+    margin: 4px 0 4px 24px;
+    line-height: 1.7;
+}
+
+/* 英文台词引用 */
+.quote {
+    background: #FFF6F2;
+    border-left: 4px solid #7B2C2C;
+    padding: 14px 18px;
+    margin: 14px 0;
+}
+
+.quote p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #552222;
+    text-indent: 0;
+    margin-bottom: 6px;
+}
+
+.quote p.cn {
+    font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    font-style: normal;
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* 提示、图注一类的小字，不缩进 */
+.tip-text,
+.pic-cap,
+.car-cap {
+    text-indent: 0;
+    color: #8a7373;
+    font-size: 14px;
+}
+
+.car-cap {
+    margin: 10px 0 0;
+}
+
+/* 时间线（用有序列表 + 左边框模拟，纯 CSS） */
+.timeline {
+    list-style: none;
+    padding-left: 18px;
+    border-left: 3px solid #E3C9C4;
+}
+
+.timeline li {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.timeline strong {
+    color: #7B2C2C;
+}
+
+
+/* ===================== 七、图片轮播 ===================== */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #2A1212;
+}
+
+.carousel.small {
+    height: 420px;
+}
+
+/* 单选框隐藏，仍可通过对应圆点选中 */
+.car-radio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.car-slides {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.car-slides li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+}
+
+.car-slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+}
+
+/* 首页大轮播：选中第几张就显示第几张 */
+#hero1:checked  ~ .car-slides > li:nth-child(1),
+#hero2:checked  ~ .car-slides > li:nth-child(2),
+#hero3:checked  ~ .car-slides > li:nth-child(3),
+#hero4:checked  ~ .car-slides > li:nth-child(4),
+#hero5:checked  ~ .car-slides > li:nth-child(5),
+#hero6:checked  ~ .car-slides > li:nth-child(6),
+#hero7:checked  ~ .car-slides > li:nth-child(7),
+#hero8:checked  ~ .car-slides > li:nth-child(8),
+#hero9:checked  ~ .car-slides > li:nth-child(9),
+#hero10:checked ~ .car-slides > li:nth-child(10),
+#hero11:checked ~ .car-slides > li:nth-child(11) {
+    opacity: 1;
+}
+
+#hero1:checked  ~ .car-dots > label:nth-child(1),
+#hero2:checked  ~ .car-dots > label:nth-child(2),
+#hero3:checked  ~ .car-dots > label:nth-child(3),
+#hero4:checked  ~ .car-dots > label:nth-child(4),
+#hero5:checked  ~ .car-dots > label:nth-child(5),
+#hero6:checked  ~ .car-dots > label:nth-child(6),
+#hero7:checked  ~ .car-dots > label:nth-child(7),
+#hero8:checked  ~ .car-dots > label:nth-child(8),
+#hero9:checked  ~ .car-dots > label:nth-child(9),
+#hero10:checked ~ .car-dots > label:nth-child(10),
+#hero11:checked ~ .car-dots > label:nth-child(11) {
+    background: #fff;
+}
+
+/* 人物页小轮播：斯嘉丽 7 张 */
+#c1-1:checked ~ .car-slides > li:nth-child(1),
+#c1-2:checked ~ .car-slides > li:nth-child(2),
+#c1-3:checked ~ .car-slides > li:nth-child(3),
+#c1-4:checked ~ .car-slides > li:nth-child(4),
+#c1-5:checked ~ .car-slides > li:nth-child(5),
+#c1-6:checked ~ .car-slides > li:nth-child(6),
+#c1-7:checked ~ .car-slides > li:nth-child(7) {
+    opacity: 1;
+}
+
+#c1-1:checked ~ .car-dots > label:nth-child(1),
+#c1-2:checked ~ .car-dots > label:nth-child(2),
+#c1-3:checked ~ .car-dots > label:nth-child(3),
+#c1-4:checked ~ .car-dots > label:nth-child(4),
+#c1-5:checked ~ .car-dots > label:nth-child(5),
+#c1-6:checked ~ .car-dots > label:nth-child(6),
+#c1-7:checked ~ .car-dots > label:nth-child(7) {
+    background: #fff;
+}
+
+/* 梅兰妮 4 张 */
+#c2-1:checked ~ .car-slides > li:nth-child(1),
+#c2-2:checked ~ .car-slides > li:nth-child(2),
+#c2-3:checked ~ .car-slides > li:nth-child(3),
+#c2-4:checked ~ .car-slides > li:nth-child(4) {
+    opacity: 1;
+}
+
+#c2-1:checked ~ .car-dots > label:nth-child(1),
+#c2-2:checked ~ .car-dots > label:nth-child(2),
+#c2-3:checked ~ .car-dots > label:nth-child(3),
+#c2-4:checked ~ .car-dots > label:nth-child(4) {
+    background: #fff;
+}
+
+/* 艾希礼 4 张 */
+#c3-1:checked ~ .car-slides > li:nth-child(1),
+#c3-2:checked ~ .car-slides > li:nth-child(2),
+#c3-3:checked ~ .car-slides > li:nth-child(3),
+#c3-4:checked ~ .car-slides > li:nth-child(4) {
+    opacity: 1;
+}
+
+#c3-1:checked ~ .car-dots > label:nth-child(1),
+#c3-2:checked ~ .car-dots > label:nth-child(2),
+#c3-3:checked ~ .car-dots > label:nth-child(3),
+#c3-4:checked ~ .car-dots > label:nth-child(4) {
+    background: #fff;
+}
+
+/* 白瑞德 3 张 */
+#c4-1:checked ~ .car-slides > li:nth-child(1),
+#c4-2:checked ~ .car-slides > li:nth-child(2),
+#c4-3:checked ~ .car-slides > li:nth-child(3) {
+    opacity: 1;
+}
+
+#c4-1:checked ~ .car-dots > label:nth-child(1),
+#c4-2:checked ~ .car-dots > label:nth-child(2),
+#c4-3:checked ~ .car-dots > label:nth-child(3) {
+    background: #fff;
+}
+
+/* 小圆点：一排居中的可点标记 */
+.car-dots {
+    position: absolute;
+    left: 0;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+
+.car-dots label {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+    cursor: pointer;
+}
+
+.car-dots label:hover {
+    background: rgba(255, 255, 255, .8);
+}
+
+
+/* ===================== 八、图片画廊 ===================== */
+.gallery {
+    list-style: none;
+    padding: 0;
+    margin-right: 0;
+    column-count: 3;
+    column-gap: 10px;
+}
+
+.gallery li {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px;
+    overflow: hidden;
+    border-radius: 8px;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.gallery .cap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 5px 0;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    opacity: 0;
+}
+
+.gallery li:hover .cap {
+    opacity: 1;
+}
+
+
+/* ===================== 九、数据表格 ===================== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 12px 0 8px;
+}
+
+.data-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    color: #7B2C2C;
+    padding-bottom: 8px;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #E3C9C4;
+    padding: 9px 10px;
+    text-align: center;
+}
+
+.data-table thead th {
+    background: #7B2C2C;
+    color: #fff;
+}
+
+.data-table tbody th {
+    background: #FFF6F2;
+    color: #7B2C2C;
+}
+
+.data-table tbody tr:hover td {
+    background: #FFFAF7;
+}
+
+.data-table tfoot td {
+    background: #FDF3F0;
+    color: #6b5555;
+    font-size: 14px;
+    text-align: left;
+}
+
+
+/* ===================== 十、表单与出错提示 ===================== */
+.form-box fieldset {
+    border: 1px solid #E3C9C4;
+    padding: 16px 18px 6px;
+    margin-bottom: 18px;
+}
+
+.form-box legend {
+    padding: 0 8px;
+    color: #7B2C2C;
+    font-weight: bold;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field > label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 15px;
+}
+
+.req {
+    color: #C0392B;
+    font-style: normal;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    max-width: 380px;
+    padding: 7px 10px;
+    border: 1px solid #D8BDB8;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {                  /* 获得焦点时给个反馈 */
+    border-color: #C08A2E;
+    background: #FFFBF5;
+    outline: none;
+}
+
+/* 单选、复选排成一行 */
+.radio-line label,
+.check-line label {
+    display: inline-block;
+    margin: 0 16px 4px 0;
+    color: #555;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 出错提示 */
+.tip {
+    display: none;
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+input:not(:placeholder-shown):invalid + .tip {
+    display: block;
+}
+
+input:not(:placeholder-shown):invalid {
+    border-color: #C0392B;
+    background: #FFF5F4;
+}
+
+.form-btns {
+    margin-top: 6px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 26px;
+    border: 0;
+    border-radius: 4px;
+    background: #7B2C2C;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #C08A2E;
+}
+
+.btn-reset {
+    background: #B9A08F;
+    margin-left: 10px;
+}
+
+
+/* ===================== 十一、面包屑 ===================== */
+.crumb {
+    background: #fff;
+    border-left: 5px solid #7B2C2C;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #8a7373;
+}
+
+.crumb ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.crumb li {
+    display: inline;
+    margin: 0;
+}
+
+.crumb li::after {
+    content: " › ";
+    color: #C08A2E;
+    padding: 0 4px;
+}
+
+.crumb li:last-child::after {
+    content: "";
+}
+
+.crumb li[aria-current="page"] {
+    color: #7B2C2C;
+    font-weight: bold;
+}
+
+
+/* ===================== 十二、音频与视频 ===================== */
+.card audio,
+.card video {
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 4px;
+    border-radius: 6px;
+}
+
+.media-block {
+    margin-bottom: 22px;
+}
+
+
+/* ===================== 十三、页脚 ===================== */
+.footer {
+    clear: both;
+    background: #5E1F1F;
+    color: #F3D9D9;
+    text-align: center;
+    padding: 22px 0;
+    font-size: 14px;
+}
+
+.footer p {
+    text-indent: 0;
+    margin-bottom: 4px;
+}
+
+.footer a {
+    color: #F3D9D9;
+}
+
+.footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.foot-nav span {
+    color: #8E5F5F;
+    padding: 0 6px;
+}
+
+
+/* ===================== 十五、人物群像总览卡片 =====================
+   一张卡片进一个独立页面，两列浮动排成卡片墙。 */
+.people-list {
+    list-style: none;
+    padding: 0;
+}
+
+.people-list::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* 这几个列表不要项目符号，所以盖掉上面 .card ul 的左内边距 */
+.card .gallery,
+.card .people-list,
+.card .points {
+    padding-left: 0;
+}
+
+.person {
+    list-style: none;
+    float: left;
+    width: 48%;
+    margin: 0 4% 20px 0;
+    background: #FFF9F6;
+    border: 1px solid #F0DCD6;
+    border-bottom: 3px solid #C08A2E;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.person:nth-child(2n) {
+    margin-right: 0;
+}
+
+/* 人物卡片图：固定高度，完整显示不裁切 */
+.person img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center center;
+    background: #FBEFEB;
+    padding: 12px;
+}
+
+.person .p-body {
+    padding: 14px 16px 16px;
+}
+
+.person h3 {
+    font-size: 17px;
+    color: #7B2C2C;
+    margin: 0 0 6px;
+}
+
+.person p {
+    text-indent: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #6b5555;
+    margin-bottom: 10px;
+}
+
+.person .p-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #C08A2E;
+}
+
+.person .p-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ===================== 十六、三个要点并排（抗争精神那一块） ===================== */
+.points {
+    list-style: none;
+    padding: 0;
+    margin: 6px -2% 6px 0;
+}
+
+.points li {
+    float: left;
+    width: 32%;
+    margin: 0 2% 12px 0;
+    padding: 14px 16px;
+    background: #FFF9F6;
+    border-top: 3px solid #7B2C2C;
+    list-style: none;
+}
+
+.points li:nth-child(3n) {
+    margin-right: 0;
+}
+
+.points strong {
+    display: block;
+    color: #7B2C2C;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.points span {
+    font-size: 14px;
+    color: #6b5555;
+    line-height: 1.7;
+}
+
+
+/* ===================== 十七、精彩片段 =====================
+   剧照左浮动，右边文字自己环绕。 */
+.scene {
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed #E3C9C4;
+}
+
+.scene:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* 片段配图：按原始比例完整显示，人物脸部不被裁切 */
+.scene img {
+    float: left;
+    width: 250px;
+    height: auto;
+    margin: 4px 16px 10px 0;
+    border-radius: 6px;
+}
+
+.scene h3 {
+    margin-top: 0;
+}
+
+.scene p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.scene .from {
+    text-indent: 0;
+    font-size: 13px;
+    color: #a08a8a;
+    margin-bottom: 8px;
+}
+
+/* 小标签：给片段标上"抗争 / 奋斗 / 失去" */
+.tag {
+    display: inline-block;
+    padding: 0 8px;
+    margin-left: 6px;
+    background: #C08A2E;
+    color: #fff;
+    font-size: 12px;
+    line-height: 20px;
+    border-radius: 10px;
+    vertical-align: 2px;
+    font-weight: normal;
+}
+
+/* 经典片段视频 */
+.scene-video {
+    clear: both;
+    margin: 14px 0 4px;
+}
+
+.scene-video video {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    border-radius: 8px;
+    background: #2A1212;
+}
+
+.scene-video-cap {
+    text-indent: 0;
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #8a7373;
+}
+
+.scene-video + .scene-video {
+    margin-top: 22px;
+}
+
+
+/* ===================== 十八、页尾的行动号召块 ===================== */
+.cta {
+    background: #7B2C2C;
+    border-bottom: 3px solid #C08A2E;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.cta h2 {
+    color: #fff;
+    border: 0;
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.cta p {
+    text-indent: 0;
+    color: #F3D9D9;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.cta .btn {
+    background: #C08A2E;
+}
+
+.cta .btn:hover {
+    background: #A8741F;
+}
+
+
+/* ===================== 十九、人物页的"上一位 / 下一位" ===================== */
+.pager {
+    background: #fff;
+    border-left: 5px solid #C08A2E;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+.pager a {
+    color: #7B2C2C;
+}
+
+.pager a:hover {
+    color: #C08A2E;
+}
+
+.pager span {
+    color: #C08A2E;
+    padding: 0 8px;
+}
+
+
+/* ===================== 二十、联系我们页 ===================== */
+
+/* ---- 左右两栏：左联系信息 / 右留言板 ---- */
+.ct-columns {
+    overflow: hidden;
+}
+
+.ct-col {
+    width: 48%;
+}
+
+.ct-col-info {
+    float: left;
+}
+
+.ct-col-form {
+    float: right;
+}
+
+.ct-col-title {
+    font-size: 19px;
+    color: #7B2C2C;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid #C08A2E;
+}
+
+/* 联系信息卡片（与全站 card 同风格） */
+.ct-info-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    border-left: 5px solid #C08A2E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.ct-info-card h3 {
+    font-size: 15px;
+    color: #7B2C2C;
+    margin: 0 0 6px;
+}
+
+.ct-info-card p {
+    text-indent: 0;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 0;
+}
+
+/* 留言板表单 */
+.ct-form {
+    background: #fff;
+    border-radius: 8px;
+    padding: 22px 22px 20px;
+    border-left: 5px solid #C08A2E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.ct-field {
+    margin-bottom: 16px;
+}
+
+.ct-field label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #D8BDB8;
+    border-radius: 4px;
+    background: #FFFBF5;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.ct-field textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+    outline: none;
+    border-color: #C08A2E;
+    background: #fff;
+}
+
+.ct-submit {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #7B2C2C;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.ct-submit:hover {
+    background: #C08A2E;
+}
+
+/* 去粉丝调查跳转块 */
+.ct-cta {
+    margin-top: 30px;
+    text-align: center;
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 26px;
+    border-left: 5px solid #C08A2E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.ct-cta p {
+    text-indent: 0;
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.ct-cta-btn {
+    display: inline-block;
+    padding: 11px 34px;
+    border-radius: 30px;
+    background: #7B2C2C;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.ct-cta-btn:hover {
+    background: #C08A2E;
+    text-decoration: none;
+}
