@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粉丝调查｜斯嘉丽 · 红土地上的重生</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>斯嘉丽 · 红土地上的重生</h1>
+        <p class="subtitle">Gone with the Wind ——《飘》主题学习网站</p>
+    </div>
+</header>
+
+<nav class="topnav">
+    <div class="container clearfix">
+        <ul class="nav-list">
+            <li><a href="index.html">首页</a></li>
+            <li>
+                <a href="characters.html">人物群像 ▾</a>
+                <ul class="subnav">
+                    <li><a href="scarlett.html">斯嘉丽</a></li>
+                    <li><a href="melanie.html">梅兰妮</a></li>
+                    <li><a href="ashley.html">艾希礼</a></li>
+                    <li><a href="rhett.html">白瑞德</a></li>
+                </ul>
+            </li>
+            <li><a href="story.html">原著与电影</a></li>
+            <li><a href="scenes.html">经典片段</a></li>
+            <li><a href="survey.html" class="current">粉丝调查</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container clearfix">
+
+    <aside class="sidebar">
+        <h2 class="side-title">栏目导航</h2>
+        <ul class="side-nav">
+            <li><a href="index.html">首页 · 主题导言</a></li>
+            <li>
+                <a href="characters.html">人物群像</a>
+                <ul>
+                    <li><a href="scarlett.html">斯嘉丽</a></li>
+                    <li><a href="melanie.html">梅兰妮</a></li>
+                    <li><a href="ashley.html">艾希礼</a></li>
+                    <li><a href="rhett.html">白瑞德</a></li>
+                </ul>
+            </li>
+            <li><a href="story.html">原著与电影</a></li>
+            <li><a href="scenes.html">经典片段</a></li>
+            <li><a href="survey.html" class="current">粉丝调查</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+        <div class="side-note">
+            <h3>填写小提示</h3>
+            <p>带 <em class="req">*</em> 的是必填项，格式不对会有红字提示，改对了提示自己就消失了。</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <nav class="crumb" aria-label="面包屑">
+            <ol>
+                <li><a href="index.html">首页</a></li>
+                <li aria-current="page">粉丝调查</li>
+            </ol>
+        </nav>
+
+        <section class="card">
+            <h2>大家更心疼谁</h2>
+            <table class="data-table">
+                <caption>表 1　本站角色人气统计（示例数据，投票请往下填问卷）</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">角色</th>
+                        <th scope="col">支持票数</th>
+                        <th scope="col">占比</th>
+                        <th scope="col">粉丝关键词</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">斯嘉丽</th>
+                        <td>128</td>
+                        <td>46%</td>
+                        <td>倔强、生命力、红土地</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">白瑞德</th>
+                        <td>79</td>
+                        <td>28%</td>
+                        <td>清醒、深情、浪子</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">梅兰妮</th>
+                        <td>52</td>
+                        <td>19%</td>
+                        <td>温柔、宽厚、精神支柱</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">艾希礼</th>
+                        <td>20</td>
+                        <td>7%</td>
+                        <td>绅士、软弱、旧时代</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">合计 279 票</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>参与本站问卷</h2>
+            <p class="tip-text">填写不符合要求时，输入框下方会显示红色提示，浏览器也会阻止不合法的提交。带 <em class="req">*</em> 的为必填项。</p>
+
+            <form class="form-box" action="survey.html" method="get">
+
+                <fieldset>
+                    <legend>一、基本信息</legend>
+
+                    <div class="field">
+                        <label for="nick">昵称 <em class="req">*</em></label>
+                        <input type="text" id="nick" name="nick" placeholder="2~10 个字，例如：红土地上的小猫" minlength="2" maxlength="10" required>
+                        <span class="tip">昵称必填，长度 2~10 个字符</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="mail">邮箱 <em class="req">*</em></label>
+                        <input type="email" id="mail" name="mail" placeholder="name@example.com" required>
+                        <span class="tip">邮箱必填，要包含 @ 和域名，例如 abc@163.com</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="tel">手机号 <em class="req">*</em></label>
+                        <input type="tel" id="tel" name="tel" placeholder="11 位手机号" pattern="[0-9]{11}" maxlength="11" required>
+                        <span class="tip">手机号必填，填 11 位数字</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="age">年龄 <em class="req">*</em></label>
+                        <input type="number" id="age" name="age" placeholder="例如：20" min="10" max="99" required>
+                        <span class="tip">年龄请填 10~99 之间的数字</span>
+                    </div>
+
+                    <div class="field">
+                        <label>性别</label>
+                        <div class="radio-line">
+                            <label><input type="radio" name="sex" value="female"> 女</label>
+                            <label><input type="radio" name="sex" value="male"> 男</label>
+                            <label><input type="radio" name="sex" value="secret"> 不方便透露</label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="role">您的身份</label>
+                        <select id="role" name="role">
+                            <option value="student">在校学生</option>
+                            <option value="teacher">老师</option>
+                            <option value="fan">书迷 / 影迷</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>二、对本站与原著的意见</legend>
+
+                    <div class="field">
+                        <label>1. 您如何评价本站？ <em class="req">*</em></label>
+                        <div class="radio-line">
+                            <label><input type="radio" name="love" value="5" required> 很好，内容易读</label>
+                            <label><input type="radio" name="love" value="4"> 较好，仍有可改进之处</label>
+                            <label><input type="radio" name="love" value="3"> 一般</label>
+                            <label><input type="radio" name="love" value="2"> 不太满意，有意见要提</label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>2. 您最关注哪个栏目？（可多选）</label>
+                        <div class="check-line">
+                            <label><input type="checkbox" name="part" value="index"> 首页轮播</label>
+                            <label><input type="checkbox" name="part" value="characters"> 人物群像</label>
+                            <label><input type="checkbox" name="part" value="scenes"> 经典片段</label>
+                            <label><input type="checkbox" name="part" value="media"> 音视频</label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="score">3. 打个分（1~10）</label>
+                        <input type="range" id="score" name="score" min="1" max="10" value="8">
+                    </div>
+
+                    <div class="field">
+                        <label for="first">4. 您第一次观看《乱世佳人》的日期</label>
+                        <input type="date" id="first" name="first">
+                    </div>
+
+                    <div class="field">
+                        <label for="advice">5. 有什么想说的</label>
+                        <textarea id="advice" name="advice" rows="4" placeholder="例如：希望能加上原著里那段独白的英文原文……"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>6. 会推荐给同学吗？</label>
+                        <div class="radio-line">
+                            <label><input type="radio" name="recommend" value="yes" checked> 会</label>
+                            <label><input type="radio" name="recommend" value="no"> 应该不会</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-btns">
+                    <button type="submit" class="btn">提交</button>
+                    <button type="reset" class="btn btn-reset">重填</button>
+                </div>
+            </form>
+            <p class="tip-text">本问卷为课程作业演示，提交后页面仅刷新，数据不会被保存。</p>
+        </section>
+
+    </main>
+
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p class="foot-nav">
+            <a href="index.html">首页</a><span>|</span>
+            <a href="characters.html">人物群像</a><span>|</span>
+            <a href="story.html">原著与电影</a><span>|</span>
+            <a href="scenes.html">经典片段</a><span>|</span>
+            <a href="survey.html">粉丝调查</a><span>|</span>
+            <a href="contact.html">联系我们</a>
+        </p>
+        <p>© 2026 斯嘉丽 · 红土地上的重生</p>
+    </div>
+</footer>
+
+</body>
+</html>
